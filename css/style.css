@@ -1,3 +1,14 @@
+@media (max-width: 992px) {
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+}
 :root {
   --primary: #ff4d4d;
   --secondary: #2b2d42;
@@ -501,8 +512,8 @@ section {
   max-width: 1200px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(4, 1fr); /* 4 cards per row */
+  gap: 20px;
 }
 
 .service-card {
@@ -544,74 +555,17 @@ section {
 }
 
 
-/* Testimonials - Slider */
-.testimonials-slider {
-  max-width: 1000px;
-  margin: 0 auto;
-  position: relative;
-  overflow: hidden;
-}
-
-.testimonial-slide {
-  background: white;
-  padding: 3rem;
-  border-radius: 1rem;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-  text-align: center;
-  display: none;
-}
-
-.testimonial-slide.active {
-  display: block;
-  animation: fadeIn 2s ease;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-.testimonial-content {
-  font-size: 1.2rem;
-  font-style: italic;
-  margin-bottom: 2rem;
-  position: relative;
-}
-
-.testimonial-content::before,
-.testimonial-content::after {
-  content: '"';
-  font-size: 3rem;
-  color: var(--primary);
-  opacity: 0.3;
-  position: absolute;
-}
-
-.testimonial-content::before {
-  top: -20px;
-  left: -20px;
-}
-
-.testimonial-content::after {
-  bottom: -40px;
-  right: -20px;
-}
-
-.testimonial-author {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
+.reviewer-info {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1rem;
 }
 
 .author-img {
-  width: 60px;
-  height: 60px;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
   overflow: hidden;
 }
@@ -622,35 +576,19 @@ section {
   object-fit: cover;
 }
 
-.author-info h4 {
-  margin-bottom: 0.5rem;
-  font-family: "Montserrat", sans-serif;
+.author-details {
+    text-align: right;
 }
 
-.author-info p {
-  font-size: 0.9rem;
-  color: #666;
+.reviewer-name {
+    font-weight: 600;
+    margin: 0;
 }
 
-.slider-controls {
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
-  margin-top: 2rem;
-}
-
-.slider-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: #ddd;
-  cursor: pointer;
-  transition: var(--transition);
-}
-
-.slider-dot.active {
-  background: var(--primary);
-  transform: scale(1.2);
+.reviewer-title {
+    font-size: 0.9rem;
+    color: #666;
+    margin: 0;
 }
 
 /* Contact Section - Split Layout */
@@ -737,8 +675,7 @@ textarea.form-control {
   font-family: "Montserrat", sans-serif;
   color: white;
   border: none;
-  width: 100%;
-  max-width: 562px;
+  width: 100%; /* Ensures it takes the full width */
   padding: 15px;
   border-radius: 5px;
   font-size: 1.0rem;
@@ -751,11 +688,6 @@ textarea.form-control {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-}
-
-.submit-btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 5px 15px rgba(7, 7, 7, 0.4);
 }
 
 .form-head {
@@ -763,7 +695,7 @@ textarea.form-control {
   font-family: "Montserrat", sans-serif;
   color: white;
   border: none;
-  width: 562px;
+  width: 100%; /* Changed from fixed width to full width */
   padding: 15px;
   border-radius: 5px;
   font-size: 1.0rem;
@@ -776,7 +708,6 @@ textarea.form-control {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-
 }
 
 /* Footer - Dark Theme */
@@ -1366,4 +1297,229 @@ textarea.form-control {
 
 .social-icons-horizontal .social-icons img:hover {
   transform: scale(1.1);
+}
+
+/* --- Form Message Box Styles --- */
+.message {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    text-align: center;
+    display: none; /* Hidden by default */
+}
+
+.message.show {
+    display: block; /* Shown by JavaScript */
+    animation: fadeIn 0.5s ease;
+}
+
+.message.success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.message.error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+/* --- Review Section Styles --- */
+#reviews {
+    background-color: #f9f9f9;
+    padding: 4rem 5%;
+}
+
+.review-form-container {
+    max-width: 800px;
+    margin: 0 auto 4rem auto;
+    background: white;
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.star-rating-container {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.star-rating-container h3 {
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    color: var(--secondary);
+}
+
+.stars {
+    font-size: 2.5rem;
+    color: #ddd;
+    cursor: pointer;
+}
+
+.stars .fa-star.hover {
+    color: #ffc107;
+}
+
+.stars .fa-star.selected {
+    color: #ffc107;
+}
+
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.review-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+.review-stars {
+    color: #ffc107;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.review-stars .fa-star.filled {
+    color: #ffc107;
+}
+.review-stars .fa-star {
+    color: #ddd;
+}
+
+.review-text {
+    font-style: italic;
+    color: #555;
+    margin-bottom: 1rem;
+    flex-grow: 1;
+}
+
+.reviewer-name {
+    font-weight: 600;
+    color: var(--secondary);
+    text-align: right;
+}
+
+/* --- Testimonials Slider Styles --- */
+.testimonials-slider {
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  padding: 0 50px; /* Make space for arrows */
+}
+
+.testimonial-slide {
+  background: white;
+  padding: 3rem;
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  text-align: center;
+  display: none;
+}
+
+.testimonial-slide.active {
+  display: block;
+  animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0.5; }
+  to { opacity: 1; }
+}
+
+.testimonial-content {
+  font-size: 1.2rem;
+  font-style: italic;
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.author-img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.author-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.author-info h4 {
+  margin-bottom: 0.5rem;
+  font-family: "Montserrat", sans-serif;
+}
+
+.author-info p {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* Slider Navigation Arrows */
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.3);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: var(--transition);
+    z-index: 10;
+}
+
+.slider-btn:hover {
+    background: var(--primary);
+}
+
+.prev-btn {
+    left: 0;
+}
+
+.next-btn {
+    right: 0;
+}
+
+/* Slider Dots */
+.slider-dots-container {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.slider-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ddd;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.slider-dot.active {
+  background: var(--primary);
+  transform: scale(1.2);
 }

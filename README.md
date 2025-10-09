@@ -1,2 +1,0 @@
-# Reliant-Photography
-Website code
